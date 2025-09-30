@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Media Service App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 2rem;
+            background-color: #f7f7f7;
+        }
+        h1 {
+            color: #0070f2;
+        }
+        button {
+            background-color: #0070f2;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #005bbb;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Welcome to the Media Service CAP App</h1>
+    <p>This is a sample landing page served by the standalone App Router.</p>
+
+    <button onclick="generatePDF()">Generate PDF</button>
+
+    <script>
+        async function generatePDF() {
+            try {
+                const response = await fetch('/srv/generatePDF', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: "Alice Vander",
+                        age: 30,
+                        email: "alice@example.com",
+                        address: {
+                            street: "123 Main St",
+                            city: "Springfield",
+                            state: "IL",
+                            zip: "62704"
+                        },
+                        intro: "This PDF is generated using a CAPM and Flask integration."
+                    })
+                });
+
+                if (!response.ok) throw new Error("Failed to generate PDF");
+
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = "user.pdf";
+                link.click();
+                window.URL.revokeObjectURL(url);
+            } catch (err) {
+                alert("Error: " + err.message);
+            }
+        }
+    </script>
+
+</body>
+</html>

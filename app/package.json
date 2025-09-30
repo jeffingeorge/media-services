@@ -1,0 +1,13 @@
+{
+	"name": "approuter",
+  	"version": "0.0.1",
+	"description": "Node.js based application router service for html5-apps",
+	"main": "index.html",
+	"dependencies": {
+		"@sap/approuter": "^20.6.0"
+	},
+	"devDependencies": {},
+	"scripts": {
+		"start": "node node_modules/@sap/approuter/approuter.js"
+	}
+}
